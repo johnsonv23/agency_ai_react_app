@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import assets from '../assets/assets'
 import ThemeToggleBtn from './ThemeToggleBtn';
+import { motion } from 'motion/react';
 
 const Navbar = ({ theme, setTheme }) => {
 
@@ -8,7 +9,12 @@ const Navbar = ({ theme, setTheme }) => {
 
 
     return (
-        <div className='flex justify-between items-center px-4 sm:px-12 lg:px-24 xl:px-40 py-4 sticky
+        <motion.div
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{duration: 0.6, ease:'easeOut'}}
+
+            className='flex justify-between items-center px-4 sm:px-12 lg:px-24 xl:px-40 py-4 sticky
     top-0 z-20 backdrop-blur-xl font-medium bg-white/50 dark:bg-gray-900/70'>
 
             <img src={theme === 'dark' ? assets.logo_dark : assets.logo} className='w-32 sm:w-40' />
@@ -25,7 +31,7 @@ const Navbar = ({ theme, setTheme }) => {
             </div>
 
             <div className='flex items-center gap-2 sm:gap-4'>
-                <ThemeToggleBtn theme={theme} setTheme={setTheme}/>
+                <ThemeToggleBtn theme={theme} setTheme={setTheme} />
                 <img src={theme === 'dark' ? assets.menu_icon_dark : assets.menu_icon} alt=""
                     onClick={() => setSidebarOpen(true)} className='w-8 sm:hidden' />
                 <a href="#contact-us" className='text-sm max-sm:hidden flex items-center gap-2 bg-primary
@@ -35,7 +41,7 @@ const Navbar = ({ theme, setTheme }) => {
 
             </div>
 
-        </div>
+        </motion.div>
     )
 }
 
